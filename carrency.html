@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Currency Exchange</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    background: #e9e9e9;
+}
+
+.ALL{
+    max-width: 900px;
+    margin: 40px auto;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    height: 90vh;
+    border: 20px solid;
+    border-color: #cccbcb;
+}
+
+
+.header {
+    background: #0b0b5c;
+    color: #fff;
+    text-align: center;
+    padding: 80px 20px 120px;
+    height: 50vh;
+}
+
+
+.container {
+    max-width: 700px;
+    margin: -100px auto 0;
+    background: #f3f3f3;
+    padding: 30px;
+    border-radius: 5px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    position: relative;
+}
+
+
+.form-group {
+    display: flex;
+    justify-content: center; 
+    gap: 25px;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.amount-box { width: 180px; }
+.currency-box { width: 150px; }
+
+label {
+    font-size: 12px;
+    margin-bottom: 5px;
+    display: block;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #cfcfcf;
+}
+
+
+.bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+button {
+    background: #0b0b5c;
+    color: #fff;
+    border: none;
+    padding: 12px 45px;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-left: 55px;
+}
+
+.result small {
+    display: block;
+    color: #666;
+    margin-right: 30px;
+}
+
+.result h2 {
+    margin: 5px 0 0;
+    font-size: 28px;
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="ALL">
+
+    <div class="header">
+        <h1>KENNY-COMPANY</h1>
+        <p>CURRENCY EXCHANGE PLATFORM</p>
+    </div>
+
+    <div class="container">
+
+        <div class="form-group">
+            <div class="amount-box">
+                <label>Amount</label>
+                <input type="number" id="amount" placeholder="Enter amount">
+            </div>
+
+            <div class="currency-box">
+                <label>From</label>
+                <select id="from">
+                    <option value="USD">USD - $</option>
+                    <option value="EUR">EUR - €</option>
+                    <option value="RWF">Rwanda - RWF</option>
+                </select>
+            </div>
+
+            <div class="currency-box">
+                <label>To</label>
+                <select id="to">
+                    <option value="RWF">Rwanda - RWF</option>
+                    <option value="USD">USD - $</option>
+                    <option value="EUR">EUR - €</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="bottom">
+            <button onclick="convert()">Convert</button>
+
+            <div class="result">
+                <small>Result</small>
+                <h2 id="result">0</h2>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+const baseRates = {
+    USD: 1,
+    EUR:  0.85,
+    RWF: 1463.14
+};
+
+function convert() {
+    const amount = parseFloat(document.getElementById("amount").value);
+    const from = document.getElementById("from").value;
+    const to = document.getElementById("to").value;
+
+    if (isNaN(amount)) return;
+
+    const usd = amount / baseRates[from];
+    const result = usd * baseRates[to];
+
+    document.getElementById("result").innerHTML =
+        result.toLocaleString();
+}
+</script>
+
+</body>
+</html>
